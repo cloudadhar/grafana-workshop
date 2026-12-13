@@ -75,6 +75,10 @@ grafana-workshop/
 └── WORKSHOP-GUIDE.md           # speaker run-sheet
 ```
 
+## Build your own dashboard
+
+Follow **[LIVE-DASHBOARD.md](LIVE-DASHBOARD.md)** to build a live dashboard by hand, panel by panel, with every query and the official docs.
+
 ## Try these
 
 1. **Explore → Prometheus:** `sum by (endpoint) (rate(http_requests_total[1m]))`

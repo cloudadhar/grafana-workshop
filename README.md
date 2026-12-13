@@ -22,7 +22,7 @@ Deploy an app with Docker Compose and observe it with a fully self-hosted stack:
 
 - Docker Desktop (Windows/Mac) or Docker Engine + Compose v2 (Linux)
 - ~4 GB free RAM
-- Free ports: 3000, 3100, 3200, 4317, 4318, 5000, 9090, 12345
+- Free ports: 3000, 3100, 3200, 4317, 4318, 5001, 9090, 12345
 
 ## Run it
 
@@ -39,7 +39,7 @@ Wait about 1 minute for data to flow in, then open:
 |---|---|---|
 | **Grafana** | http://localhost:3000 | admin / admin (skip password change) |
 | Prometheus | http://localhost:9090 | – |
-| The app | http://localhost:5000 | – |
+| The app | http://localhost:5001 | – |
 | Alloy UI | http://localhost:12345 | – |
 
 In Grafana go to **Dashboards → Observability Workshop → CloudAdhar Shop – Metrics, Logs & Traces**.

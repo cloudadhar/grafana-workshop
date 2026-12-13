@@ -93,7 +93,7 @@ docker compose ps
 ```
 While it starts (1–2 min), take questions or explain pull vs push.
 
-Open http://localhost:5000/metrics: "this raw text is what Prometheus reads".
+Open http://localhost:5001/metrics: "this raw text is what Prometheus reads".
 
 ---
 

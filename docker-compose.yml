@@ -82,6 +82,19 @@ services:
       - "4318:4318"   # OTLP HTTP
     restart: unless-stopped
 
+  # ---------------------------------------------------------------- synthetic monitoring
+  blackbox:
+    image: prom/blackbox-exporter:v0.28.0
+    container_name: blackbox
+    command: ["--config.file=/etc/blackbox/blackbox.yml"]
+    volumes:
+      - ./blackbox/blackbox.yml:/etc/blackbox/blackbox.yml:ro
+    ports:
+      - "9115:9115"
+    depends_on:
+      - app
+    restart: unless-stopped
+
   # ---------------------------------------------------------------- visualise
   grafana:
     image: grafana/grafana:12.0.0

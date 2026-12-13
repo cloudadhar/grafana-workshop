@@ -91,3 +91,22 @@ rate( http_requests_total{status="500"} [1m] )
 3. **Traces** tell you *where it went wrong*: the `payment.charge` span is slow or red.
 
 In Grafana: log line → **View trace** → span → **Logs for this span**.
+
+---
+
+## Synthetic monitoring (Blackbox Exporter)
+
+A robot user checks the app from the outside every 5 seconds. Each check gives `probe_success` (1 = passed, 0 = failed).
+
+| Goal | Query |
+|---|---|
+| Is each check passing right now? | `probe_success{job=~"synthetic.*"}` |
+| Checks that are failing | `probe_success == 0` |
+| Checkout success % over 5 min | `avg_over_time(probe_success{job="synthetic-checkout"}[5m])` |
+| How long each check takes | `probe_duration_seconds{job=~"synthetic.*"}` |
+| HTTP status the probe got | `probe_http_status_code` |
+
+**Alert idea:** fire when `avg_over_time(probe_success{job="synthetic-checkout"}[5m]) < 0.9` (checkout fails for more than 10% of checks).
+
+Try it yourself: `curl "http://localhost:9115/probe?target=http://app:5000/health&module=http_2xx"`
+

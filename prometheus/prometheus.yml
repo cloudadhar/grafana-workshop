@@ -18,3 +18,39 @@ scrape_configs:
   - job_name: tempo
     static_configs:
       - targets: ["tempo:3200"]
+
+  # Synthetic monitoring: Prometheus asks Blackbox to probe each URL
+  - job_name: synthetic-up
+    metrics_path: /probe
+    params:
+      module: [http_2xx]
+    static_configs:
+      - targets:
+          - http://app:5000/health
+          - http://app:5000/api/products
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox:9115
+
+  - job_name: synthetic-checkout
+    metrics_path: /probe
+    params:
+      module: [http_checkout]
+    static_configs:
+      - targets:
+          - http://app:5000/api/checkout
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox:9115
+
+  - job_name: blackbox
+    static_configs:
+      - targets: ["blackbox:9115"]

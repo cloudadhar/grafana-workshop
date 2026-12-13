@@ -1,0 +1,18 @@
+# Synthetic monitoring: Blackbox Exporter probes the app from the outside,
+# the same way a real user would. Prometheus asks it to run each check.
+modules:
+  # Plain "is it up?" check: any 2xx response passes
+  http_2xx:
+    prober: http
+    timeout: 5s
+    http:
+      method: GET
+      valid_status_codes: []   # empty = any 2xx
+
+  # A shopper placing an order: must return 200 within the timeout
+  http_checkout:
+    prober: http
+    timeout: 5s
+    http:
+      method: POST
+      valid_status_codes: [200]
